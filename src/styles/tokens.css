@@ -1,0 +1,20 @@
+/* Design tokens: change a colour here and the whole app updates. */
+:root {
+  --bg: #0b0f14;
+  --surface: #111820;
+  --surface-2: #19212a;
+  --border: #26303a;
+  --border-strong: #3b4a58;
+  --text: #e8edf3;
+  --text-muted: #8e9aa7;
+  --text-faint: #65727e;
+
+  --green: #31d17c;   /* normal */
+  --amber: #f0b84b;   /* warning */
+  --red: #ff5c5c;     /* critical */
+  --cyan: #4cc2ff;    /* information */
+
+  --radius: 12px;
+  --gap: 16px;
+  --font: Inter, 'Segoe UI', Arial, sans-serif;
+}
