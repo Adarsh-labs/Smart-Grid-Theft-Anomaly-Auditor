@@ -56,7 +56,7 @@ function App() {
 
         <section className="page-content">
           {activePage === 'overview'
-            ? <Dashboard balance={balance} alerts={openAlerts} />
+            ? <Dashboard balance={balance} alerts={openAlerts} poleId={selectedPoleId} />
             : <PlaceholderPage title={title} stage={plannedStage[activePage]} />}
         </section>
       </main>

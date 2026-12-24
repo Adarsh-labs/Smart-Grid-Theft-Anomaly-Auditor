@@ -1,11 +1,12 @@
 import { Users, Zap, Gauge, Scale, Activity, ShieldAlert } from 'lucide-react'
 import StatCard from '../components/dashboard/StatCard'
 import ThreatAlerts from '../components/dashboard/ThreatAlerts'
+import ConsumptionChart from '../components/dashboard/ConsumptionChart'
 import { formatKwh, formatPercent } from '../utils/formatters'
 import { getDiscrepancyStatus } from '../utils/riskHelpers'
 
 // `balance` = energy-balance result, `alerts` = open alerts for the selected pole.
-function Dashboard({ balance, alerts }) {
+function Dashboard({ balance, alerts, poleId }) {
   const status = getDiscrepancyStatus(balance.percentage, balance.completeness)
 
   return (
@@ -23,13 +24,16 @@ function Dashboard({ balance, alerts }) {
         <StatCard label="Aggregated metered" value={formatKwh(balance.meteredKwh)} unit="kWh" icon={Gauge}
           note={`Data completeness ${formatPercent(balance.completeness)}`} tone="info" />
         <StatCard label="Energy discrepancy" value={formatKwh(balance.differenceKwh)} unit="kWh" icon={Scale}
-           note={balance.missingMeters ? `${formatPercent(balance.percentage)} · provisional, ${balance.missingMeters} meter(s) missing`
-           : `${formatPercent(balance.percentage)} of incoming`} tone={status} />
+          note={balance.missingMeters
+            ? `${formatPercent(balance.percentage)} · provisional, ${balance.missingMeters} meter(s) missing`
+            : `${formatPercent(balance.percentage)} of incoming`} tone={status} />
         <StatCard label="Average load" value={formatKwh(balance.averageLoadKw)} unit="kW" icon={Activity}
           note="Incoming kWh ÷ interval hours" tone="info" />
         <StatCard label="Open suspicious alerts" value={alerts.length} icon={ShieldAlert}
           note="Simulated, awaiting review" tone={alerts.length ? 'critical' : 'normal'} />
       </div>
+
+      <ConsumptionChart poleId={poleId} />
 
       <ThreatAlerts alerts={alerts} />
     </>
