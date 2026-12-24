@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Sidebar from './components/layout/Sidebar'
 import Topbar from './components/layout/Topbar'
 import Dashboard from './pages/Dashboard'
+import Network from './pages/Network'
 import Reports from './pages/Reports'
 import PlaceholderPage from './components/common/PlaceholderPage'
 import { getEnergyBalance } from './services/energyBalanceService'
@@ -66,8 +67,11 @@ function App() {
           {activePage === 'overview' && (
             <Dashboard balance={balance} alerts={poleAlerts} poleId={selectedPoleId} onUpdate={updateCase} />
           )}
+          {activePage === 'network' && (
+            <Network alerts={allAlerts} selectedPoleId={selectedPoleId} onSelectPole={setSelectedPoleId} />
+          )}
           {activePage === 'reports' && <Reports alerts={allAlerts} />}
-          {!['overview', 'reports'].includes(activePage) && (
+          {!['overview', 'network', 'reports'].includes(activePage) && (
             <PlaceholderPage title={title} stage={plannedStage[activePage]} />
           )}
         </section>
