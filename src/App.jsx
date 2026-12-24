@@ -3,6 +3,7 @@ import Sidebar from './components/layout/Sidebar'
 import Topbar from './components/layout/Topbar'
 import Dashboard from './pages/Dashboard'
 import Network from './pages/Network'
+import Alerts from './pages/Alerts'
 import Analytics from './pages/Analytics'
 import Reports from './pages/Reports'
 import PlaceholderPage from './components/common/PlaceholderPage'
@@ -72,8 +73,9 @@ function App() {
             <Network alerts={allAlerts} selectedPoleId={selectedPoleId} onSelectPole={setSelectedPoleId} />
           )}
           {activePage === 'analytics' && <Analytics />}
+          {activePage === 'alerts' && <Alerts alerts={allAlerts} onUpdate={updateCase} />}
           {activePage === 'reports' && <Reports alerts={allAlerts} />}
-          {!['overview', 'network', 'analytics', 'reports'].includes(activePage) && (
+          {!['overview', 'network', 'analytics', 'alerts', 'reports'].includes(activePage) && (
             <PlaceholderPage title={title} stage={plannedStage[activePage]} />
           )}
         </section>
