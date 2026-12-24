@@ -4,7 +4,7 @@ import { poles } from '../../data/mockNetwork'
 // Props come from App.jsx:
 //   title / description -> which page is open
 //   selectedPoleId + onPoleChange -> the pole selector (shared state)
-function Topbar({ title, description, selectedPoleId, onPoleChange, showPoleSelector, openAlerts }) {
+function Topbar({ title, description, selectedPoleId, onPoleChange, showPoleSelector, openAlerts, onBellClick }) {
   return (
     <header className="topbar">
       <div>
@@ -30,7 +30,7 @@ function Topbar({ title, description, selectedPoleId, onPoleChange, showPoleSele
           <FlaskConical size={13} /> DEMO DATA
         </div>
 
-        <button className="icon-button" aria-label="Notifications">
+        <button className="icon-button" aria-label="Notifications" onClick={onBellClick}>
           <Bell size={17} />
           {openAlerts > 0 && <span className="notif-count">{openAlerts}</span>}
         </button>

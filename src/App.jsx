@@ -9,7 +9,8 @@ import Consumers from './pages/Consumers'
 import Investigations from './pages/Investigations'
 import Analytics from './pages/Analytics'
 import Reports from './pages/Reports'
-import PlaceholderPage from './components/common/PlaceholderPage'
+import Poles from './pages/Poles'
+import Settings from './pages/Settings'
 import { getEnergyBalance } from './services/energyBalanceService'
 import { mockAlerts } from './data/mockAlerts'
 import { isOpen } from './utils/riskHelpers'
@@ -26,13 +27,6 @@ const pageInfo = {
   investigations: ['Investigations', 'Assign, annotate and close investigations.'],
   reports: ['Reports', 'Summaries and exports.'],
   settings: ['Settings', 'Prototype configuration.'],
-}
-
-// Which stage will build each page (shown on placeholders).
-const plannedStage = {
-  network: 'Stage 4', poles: 'Stage 3', consumers: 'Stage 4', energy: 'Stage 3',
-  analytics: 'Stage 6', alerts: 'Stage 5', investigations: 'Stage 5',
-  reports: 'Stage 6', settings: 'Stage 6',
 }
 
 function App() {
@@ -52,7 +46,7 @@ function App() {
   )
 
   const [title, description] = pageInfo[activePage]
-  const pageHasSelector = ['overview', 'energy', 'poles'].includes(activePage)
+  const pageHasSelector = ['overview', 'energy'].includes(activePage)
 
   return (
     <div className="app">
@@ -65,6 +59,7 @@ function App() {
           selectedPoleId={selectedPoleId}
           onPoleChange={setSelectedPoleId}
           showPoleSelector={pageHasSelector}
+          onBellClick={() => setActivePage('alerts')}
           openAlerts={allAlerts.filter(isOpen).length}
         />
 
@@ -75,15 +70,14 @@ function App() {
           {activePage === 'network' && (
             <Network alerts={allAlerts} selectedPoleId={selectedPoleId} onSelectPole={setSelectedPoleId} />
           )}
+          {activePage === 'poles' && <Poles alerts={allAlerts} />}
+          {activePage === 'consumers' && <Consumers alerts={allAlerts} />}
+          {activePage === 'energy' && <EnergyBalance selectedPoleId={selectedPoleId} />}
           {activePage === 'analytics' && <Analytics />}
           {activePage === 'alerts' && <Alerts alerts={allAlerts} onUpdate={updateCase} />}
-          {activePage === 'energy' && <EnergyBalance selectedPoleId={selectedPoleId} />}
-          {activePage === 'consumers' && <Consumers alerts={allAlerts} />}
           {activePage === 'investigations' && <Investigations alerts={allAlerts} onUpdate={updateCase} />}
           {activePage === 'reports' && <Reports alerts={allAlerts} />}
-          {!['overview', 'network', 'analytics', 'alerts', 'energy', 'consumers', 'investigations', 'reports'].includes(activePage) && (
-            <PlaceholderPage title={title} stage={plannedStage[activePage]} />
-          )}
+          {activePage === 'settings' && <Settings onReset={() => setCases({})} />}
         </section>
       </main>
     </div>
