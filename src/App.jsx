@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard'
 import PlaceholderPage from './components/common/PlaceholderPage'
 import { getEnergyBalance } from './services/energyBalanceService'
 import { mockAlerts } from './data/mockAlerts'
+import { isOpen } from './utils/riskHelpers'
 
 // Title + description shown in the top bar for each page.
 const pageInfo = {
@@ -32,8 +33,14 @@ function App() {
   const [activePage, setActivePage] = useState('overview')
   const [selectedPoleId, setSelectedPoleId] = useState('ALL')
 
+  // Investigation changes, stored by alert id. Kept here so they survive page switching.
+  const [cases, setCases] = useState({})
+  const updateCase = (id, changes) =>
+    setCases((old) => ({ ...old, [id]: { ...old[id], ...changes } }))
+  const allAlerts = mockAlerts.map((a) => ({ ...a, ...cases[a.id] }))
+
   const balance = getEnergyBalance(selectedPoleId)
-  const openAlerts = mockAlerts.filter(
+  const poleAlerts = allAlerts.filter(
     (a) => selectedPoleId === 'ALL' || a.poleId === selectedPoleId
   )
 
@@ -51,12 +58,12 @@ function App() {
           selectedPoleId={selectedPoleId}
           onPoleChange={setSelectedPoleId}
           showPoleSelector={pageHasSelector}
-          openAlerts={mockAlerts.length}
+          openAlerts={allAlerts.filter(isOpen).length}
         />
 
         <section className="page-content">
           {activePage === 'overview'
-            ? <Dashboard balance={balance} alerts={openAlerts} poleId={selectedPoleId} />
+            ? <Dashboard balance={balance} alerts={poleAlerts} poleId={selectedPoleId} onUpdate={updateCase} />
             : <PlaceholderPage title={title} stage={plannedStage[activePage]} />}
         </section>
       </main>

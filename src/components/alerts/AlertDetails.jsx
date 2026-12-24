@@ -1,8 +1,9 @@
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
 import { getMeterEvidence } from '../../data/mockHourlyReadings'
 import EmptyState from '../common/EmptyState'
+import InvestigationForm from './InvestigationForm'
 
-function AlertDetails({ alert, onClose }) {
+function AlertDetails({ alert, onClose, onUpdate }) {
   const evidence = getMeterEvidence(alert.meterId)
 
   return (
@@ -37,6 +38,8 @@ function AlertDetails({ alert, onClose }) {
           </div>
         </>
       )}
+
+      <InvestigationForm alert={alert} onUpdate={onUpdate} />
     </div>
   )
 }

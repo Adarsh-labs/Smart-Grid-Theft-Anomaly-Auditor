@@ -57,3 +57,9 @@ button.alert-item:hover { background: var(--surface-2); }
 .details-header { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
 .alert-details p { font-size: 12px; color: var(--text-muted); }
 .close-button { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+
+/* ---------- Investigation form ---------- */
+.case-form { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: 11px; color: var(--text-muted); }
+.case-form label { display: flex; flex-direction: column; gap: 6px; }
+.case-note, .case-form small { width: 100%; }
+.case-form select, .case-form textarea { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: 12px var(--font); }

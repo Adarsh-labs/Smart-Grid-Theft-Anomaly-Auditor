@@ -11,3 +11,8 @@ export function getDiscrepancyStatus(percentage, completeness) {
   if (percentage >= WARNING_PERCENT) return 'warning'
   return 'normal'
 }
+
+// Closed cases are not counted as open alerts.
+export function isOpen(alert) {
+  return alert.status !== 'Resolved' && alert.status !== 'False Positive'
+}

@@ -3,10 +3,11 @@ import StatCard from '../components/dashboard/StatCard'
 import ThreatAlerts from '../components/dashboard/ThreatAlerts'
 import ConsumptionChart from '../components/dashboard/ConsumptionChart'
 import { formatKwh, formatPercent } from '../utils/formatters'
-import { getDiscrepancyStatus } from '../utils/riskHelpers'
+import { getDiscrepancyStatus, isOpen } from '../utils/riskHelpers'
 
 // `balance` = energy-balance result, `alerts` = open alerts for the selected pole.
-function Dashboard({ balance, alerts, poleId }) {
+function Dashboard({ balance, alerts, poleId, onUpdate }) {
+  const openCount = alerts.filter(isOpen).length
   const status = getDiscrepancyStatus(balance.percentage, balance.completeness)
 
   return (
@@ -29,13 +30,13 @@ function Dashboard({ balance, alerts, poleId }) {
             : `${formatPercent(balance.percentage)} of incoming`} tone={status} />
         <StatCard label="Average load" value={formatKwh(balance.averageLoadKw)} unit="kW" icon={Activity}
           note="Incoming kWh ÷ interval hours" tone="info" />
-        <StatCard label="Open alerts" value={alerts.length} icon={ShieldAlert}
-          note="Simulated, awaiting review" tone={alerts.length ? 'critical' : 'normal'} />
+        <StatCard label="Open alerts" value={openCount} icon={ShieldAlert}
+          note="Simulated, awaiting review" tone={openCount ? 'critical' : 'normal'} />
       </div>
 
       <ConsumptionChart poleId={poleId} />
 
-      <ThreatAlerts alerts={alerts} />
+      <ThreatAlerts alerts={alerts} onUpdate={onUpdate} />
     </>
   )
 }
