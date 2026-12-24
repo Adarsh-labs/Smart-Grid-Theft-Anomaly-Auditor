@@ -63,3 +63,11 @@ button.alert-item:hover { background: var(--surface-2); }
 .case-form label { display: flex; flex-direction: column; gap: 6px; }
 .case-note, .case-form small { width: 100%; }
 .case-form select, .case-form textarea { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: 12px var(--font); }
+
+/* ---------- Reports ---------- */
+.download-button { align-self: flex-start; padding: 9px 16px; }
+.table-wrap { overflow-x: auto; }
+.table-wrap h3 { margin: 0 0 12px; font-size: 16px; }
+.report-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.report-table th, .report-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.report-table th { color: var(--text-muted); font-weight: 500; }
