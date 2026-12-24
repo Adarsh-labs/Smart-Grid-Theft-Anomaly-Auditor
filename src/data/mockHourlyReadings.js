@@ -52,3 +52,29 @@ export function getHourlySeries(poleId = 'ALL') {
     metered: Number(parts.reduce((t, p) => t + p.metered[hour], 0).toFixed(2)),
   }))
 }
+
+// Hourly usage of ONE meter, compared with what its morning usage suggests.
+// Returns null when the meter sent no reading.
+export function getMeterEvidence(meterId) {
+  const reading = meterReadings.find((r) => r.meterId === meterId)
+  if (!reading || reading.kwh === null) return null
+
+  const shape = meterId === DROP_METER
+    ? loadShape.map((w, hour) => (hour >= DROP_HOUR ? w * 0.15 : w))
+    : loadShape
+  const actual = splitIntoHours(reading.kwh, shape)
+
+  const sum = (list) => list.reduce((a, b) => a + b, 0)
+  const scale = sum(actual.slice(0, DROP_HOUR)) / sum(loadShape.slice(0, DROP_HOUR))
+  const expected = loadShape.map((w) => w * scale)
+  const dropPercent = (1 - sum(actual.slice(DROP_HOUR)) / sum(expected.slice(DROP_HOUR))) * 100
+
+  return {
+    dropPercent: Math.round(dropPercent),
+    series: actual.map((value, hour) => ({
+      time: `${String(hour).padStart(2, '0')}:00`,
+      actual: Number(value.toFixed(2)),
+      expected: Number(expected[hour].toFixed(2)),
+    })),
+  }
+}
