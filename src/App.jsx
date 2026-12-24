@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard'
 import Network from './pages/Network'
 import Alerts from './pages/Alerts'
 import EnergyBalance from './pages/EnergyBalance'
+import Consumers from './pages/Consumers'
 import Analytics from './pages/Analytics'
 import Reports from './pages/Reports'
 import PlaceholderPage from './components/common/PlaceholderPage'
@@ -76,8 +77,9 @@ function App() {
           {activePage === 'analytics' && <Analytics />}
           {activePage === 'alerts' && <Alerts alerts={allAlerts} onUpdate={updateCase} />}
           {activePage === 'energy' && <EnergyBalance selectedPoleId={selectedPoleId} />}
+          {activePage === 'consumers' && <Consumers alerts={allAlerts} />}
           {activePage === 'reports' && <Reports alerts={allAlerts} />}
-          {!['overview', 'network', 'analytics', 'alerts', 'energy', 'reports'].includes(activePage) && (
+          {!['overview', 'network', 'analytics', 'alerts', 'energy', 'consumers', 'reports'].includes(activePage) && (
             <PlaceholderPage title={title} stage={plannedStage[activePage]} />
           )}
         </section>

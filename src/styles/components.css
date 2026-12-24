@@ -81,3 +81,5 @@ button.alert-item:hover { background: var(--surface-2); }
 .pole-summary { font-size: 12px; color: var(--text-muted); }
 .meter-node { display: flex; flex-direction: column; gap: 4px; min-width: 120px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; }
 .meter-node.flagged { border-color: var(--red); }
+
+.search-input { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: 12px var(--font); }
