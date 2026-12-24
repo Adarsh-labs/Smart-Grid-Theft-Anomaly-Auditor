@@ -6,7 +6,7 @@ import { getDiscrepancyStatus } from '../utils/riskHelpers'
 
 // `balance` = energy-balance result, `alerts` = open alerts for the selected pole.
 function Dashboard({ balance, alerts }) {
-  const status = getDiscrepancyStatus(balance.percentage)
+  const status = getDiscrepancyStatus(balance.percentage, balance.completeness)
 
   return (
     <>
@@ -23,7 +23,8 @@ function Dashboard({ balance, alerts }) {
         <StatCard label="Aggregated metered" value={formatKwh(balance.meteredKwh)} unit="kWh" icon={Gauge}
           note={`Data completeness ${formatPercent(balance.completeness)}`} tone="info" />
         <StatCard label="Energy discrepancy" value={formatKwh(balance.differenceKwh)} unit="kWh" icon={Scale}
-          note={`${formatPercent(balance.percentage)} of incoming`} tone={status} />
+           note={balance.missingMeters ? `${formatPercent(balance.percentage)} · provisional, ${balance.missingMeters} meter(s) missing`
+           : `${formatPercent(balance.percentage)} of incoming`} tone={status} />
         <StatCard label="Average load" value={formatKwh(balance.averageLoadKw)} unit="kW" icon={Activity}
           note="Incoming kWh ÷ interval hours" tone="info" />
         <StatCard label="Open suspicious alerts" value={alerts.length} icon={ShieldAlert}
