@@ -1,15 +1,22 @@
-// ============================================================
-// mockAlerts.js — SIMULATED alerts. These are NOT output of a trained model.
-// Every meterId / poleId below exists in mockNetwork.js.
-// ============================================================
+// Alerts created by simple RULES on the simulated readings. No AI model yet.
+import { meterReadings } from './mockReadings'
+import { getMeterEvidence } from './mockHourlyReadings'
 
-export const mockAlerts = [
-  { id: 'ALT-001', poleId: 'P-A2', meterId: 'MTR-1012', category: 'Possible meter bypass',
-    risk: 'High', status: 'New', detectedAt: '2 min ago' },
-  { id: 'ALT-002', poleId: 'P-B1', meterId: 'MTR-1031', category: 'Peak-period anomaly',
-    risk: 'High', status: 'Under Review', detectedAt: '8 min ago' },
-  { id: 'ALT-003', poleId: 'P-A3', meterId: 'MTR-1019', category: 'Clock irregularity',
-    risk: 'Medium', status: 'New', detectedAt: '15 min ago' },
-  { id: 'ALT-004', poleId: 'P-B2', meterId: 'MTR-1038', category: 'Unusual consumption',
-    risk: 'Medium', status: 'Assigned', detectedAt: '23 min ago' },
-]
+const DROP_LIMIT_PERCENT = 30 // demo threshold
+
+function checkMeter({ meterId, poleId, kwh }) {
+  const base = { meterId, poleId, status: 'New', detectedAt: 'Last 24 h' }
+
+  if (kwh === null) {
+    return { ...base, category: 'Missing reading', risk: 'Low' }
+  }
+  if (getMeterEvidence(meterId).dropPercent > DROP_LIMIT_PERCENT) {
+    return { ...base, category: 'Sudden consumption drop', risk: 'High' }
+  }
+  return null // nothing unusual
+}
+
+export const mockAlerts = meterReadings
+  .map(checkMeter)
+  .filter(Boolean)
+  .map((alert, index) => ({ id: `ALT-00${index + 1}`, ...alert }))

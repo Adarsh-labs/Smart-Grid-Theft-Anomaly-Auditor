@@ -29,7 +29,7 @@ function Dashboard({ balance, alerts, poleId }) {
             : `${formatPercent(balance.percentage)} of incoming`} tone={status} />
         <StatCard label="Average load" value={formatKwh(balance.averageLoadKw)} unit="kW" icon={Activity}
           note="Incoming kWh ÷ interval hours" tone="info" />
-        <StatCard label="Open suspicious alerts" value={alerts.length} icon={ShieldAlert}
+        <StatCard label="Open alerts" value={alerts.length} icon={ShieldAlert}
           note="Simulated, awaiting review" tone={alerts.length ? 'critical' : 'normal'} />
       </div>
 
